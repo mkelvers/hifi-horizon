@@ -1,5 +1,6 @@
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
+import helmet from 'helmet'
 import express, { type NextFunction, type Request, type Response } from 'express'
 import env from '@/env'
 import authRoute from '@/routes/auth.route'
@@ -9,23 +10,23 @@ import productsRoute from '@/routes/products.route'
 
 const app = express()
 
+app.use(helmet())
+
 app.use(
-    cors({
-        origin: (origin, callback) => {
-            const allowedOrigins = [
-                'https://hifi-frontend-sepia.vercel.app',
-                'https://hifi-frontend.vercel.app',
-                ...(process.env.NODE_ENV === 'development' ? ['http://localhost:3000', 'http://localhost:5173'] : [])
-            ]
-            if (!origin || allowedOrigins.includes(origin)) {
-                callback(null, true)
-            } else {
-                callback(new Error('Not allowed by CORS'))
-            }
-        },
-        credentials: true
-    })
-)
+	    cors({
+	        origin: (origin, callback) => {
+	            const allowedOrigins = (
+	                process.env.CORS_ORIGINS || 'http://localhost:3000,http://localhost:5173'
+	            ).split(',').map((o) => o.trim())
+	            if (!origin || allowedOrigins.includes(origin)) {
+	                callback(null, true)
+	            } else {
+	                callback(new Error('Not allowed by CORS'))
+	            }
+	        },
+	        credentials: true
+	    })
+	)
 
 app.use(express.json({ limit: '10mb' }))
 app.use(cookieParser())

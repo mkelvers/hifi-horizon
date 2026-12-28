@@ -125,9 +125,9 @@ router.patch(
         const validatedData = check(updateUserSchema, req.body)
         if (Object.keys(validatedData).length === 0) throw new AppError('No fields to update', 400)
 
-        const { password, ...rest } = validatedData
-        const updateData: Record<string, unknown> = { ...rest, updatedAt: new Date() }
-        if (password) updateData.password = await bcrypt.hash(password, 10)
+const { password, confirmPassword, ...rest } = validatedData
+		const updateData: Record<string, unknown> = { ...rest, updatedAt: new Date() }
+		if (password) updateData.password = await bcrypt.hash(password, 10)
 
         const [updatedUser] = await db.update(users).set(updateData).where(eq(users.id, userId)).returning()
         if (!updatedUser) throw new AppError('User not found', 404)

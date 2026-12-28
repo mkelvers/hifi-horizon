@@ -45,8 +45,9 @@ router.get(
 )
 
 router.get(
-    '/orders/:orderNumber',
-    catchErrors(async (req, res) => {
+	    '/orders/:orderNumber',
+	    auth,
+	    catchErrors(async (req, res) => {
         const { orderNumber } = req.params
         const order = await db.query.orders.findFirst({
             where: eq(orders.orderNumber, orderNumber),

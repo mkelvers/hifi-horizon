@@ -20,11 +20,12 @@ router.post(
 )
 
 router.get(
-    '/',
-    catchErrors(async (_req, res) => {
-        const messages = await db.select().from(contactMessages).orderBy(contactMessages.createdAt)
-        return res.status(200).json(messages)
-    })
-)
+	    '/',
+	    auth,
+	    catchErrors(async (_req, res) => {
+	        const messages = await db.select().from(contactMessages).orderBy(contactMessages.createdAt)
+	        return res.status(200).json(messages)
+	    })
+	)
 
 export default router

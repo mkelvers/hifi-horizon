@@ -1,8 +1,6 @@
 import { useId, useState } from "react";
-import { PRICE_RANGE_LABELS } from "@/constants/price-ranges";
 import type { FilterOptions } from "@/types/filters";
 import { FilterCheckbox } from "./filter-checkbox";
-import { FilterRadio } from "./filter-radio";
 import { FilterSection } from "./filter-section";
 
 export interface ShopFiltersState {
@@ -118,23 +116,25 @@ export function ShopFilters({
 					))}
 				</FilterSection>
 
-				<FilterSection
-					title="Price"
-					expanded={expandedSections.price}
-					onToggle={() => toggleSection("price")}
+<FilterSection
+				title="Price"
+				expanded={expandedSections.price}
+				onToggle={() => toggleSection("price")}
+			>
+				<select
+					id={`${instanceId}-price-filter`}
+					value={filters.price || ""}
+					onChange={(e) => setSingleFilter("price", e.target.value)}
+					className="w-full bg-[#E8E8E8] px-4 py-2 text-base text-gray-700 border-0 focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
 				>
-					{PRICE_RANGE_LABELS.map((price) => (
-						<FilterRadio
-							key={price}
-							name={`${instanceId}-price-filter`}
-							value={price}
-							label={price}
-							checked={filters.price === price}
-							onChange={() => {}} // no-op, we use onClick for toggling
-							onClick={() => setSingleFilter("price", price)}
-						/>
-					))}
-				</FilterSection>
+					<option value="">Any price</option>
+					<option value="under-500">Under £500</option>
+					<option value="500-1000">£500 - £1,000</option>
+					<option value="1000-2500">£1,000 - £2,500</option>
+					<option value="2500-5000">£2,500 - £5,000</option>
+					<option value="over-5000">Over £5,000</option>
+				</select>
+			</FilterSection>
 			</section>
 		</aside>
 	);
