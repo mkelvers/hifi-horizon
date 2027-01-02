@@ -14,8 +14,7 @@
             "!**/migrations",
             "!**/dist",
             "!**/.next",
-            "!**/node_modules",
-            "!**/.vitepress"
+            "!**/node_modules"
         ],
         "maxSize": 1048576
     },
